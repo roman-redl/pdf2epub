@@ -1,7 +1,7 @@
 #!/bin/zsh
 # run_chunks.zsh IN_FOLDER OUTROOT DPI TOTAL_PAGES [CHUNK]
 # Чанковый прогон marker 2.0: таймаут-смерть -> половинение чанка -> продолжение.
-cd ~/personal-projects/pdf2epub
+cd "${0:A:h}/.."  # корень репозитория: скрипт лежит в scripts/
 IN=$1; OUTROOT=$2; DPI=$3; TOTAL=$4; CHUNK=${5:-24}
 mkdir -p $OUTROOT
 p=0
