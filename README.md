@@ -8,13 +8,13 @@ ReadEra — text recolors, images stay in full color. Fully local, no clouds.
 
 **The easy path — hand it to an agent (Claude Code):** drop the PDF into
 `books/` and say "convert this book to EPUB". The agent runs the pipeline and
-handles the pitfalls documented in CLAUDE.md.
+handles the pitfalls documented in AGENTS.md.
 
 **By hand** (without an agent):
 
 1. Diagnostics: text layer? DPI? scan or photo?
    `.venv/bin/python scripts/diagnose.py books/X.pdf work/samples`
-2. Chunked OCR (marker 2.0, short runs — works around the MPS bug, see CLAUDE.md):
+2. Chunked OCR (marker 2.0, short runs — works around the MPS bug, see AGENTS.md):
    `scripts/run_chunks.zsh work/in_folder work/out_root DPI TOTAL_PAGES [CHUNK]`
    (marker 2.0 takes a folder — put a symlink to the PDF inside)
 3. Merge: `.venv/bin/python scripts/merge_chunks.py work/out_root name work/merged`
@@ -74,7 +74,7 @@ Book-specific artifacts (descriptions, pairs) stay in `work/` — not committed.
 
 ## Environment
 
-- `.venv` — Python 3.14, marker-pdf 2.0 (chunked! see CLAUDE.md), surya-ocr
+- `.venv` — Python 3.14, marker-pdf 2.0 (chunked! see AGENTS.md), surya-ocr
 - `.venv2` — Python 3.12, marker-pdf 1.8.0 (fast MPS variant, but slightly
   dirtier text: detached periods)
 - brew: llama.cpp (needed by surya 0.22), calibre (ebook-convert)

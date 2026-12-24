@@ -1,4 +1,4 @@
-# CLAUDE.md — pdf2epub
+# AGENTS.md — pdf2epub
 
 Local PDF → EPUB pipeline (Surya OCR + Calibre). macOS-only toolchain
 (marker/Surya on Apple Silicon; see Pitfalls). Input: scanned/photographed
@@ -20,13 +20,13 @@ around the book as easily as the agent). Hand the file to the user for
 review in a reader (ReadEra: night mode, highlighting, reflow). A full run
 only after the user's explicit approval, never by default.
 
-## Pitfalls (all verified the hard way, 2026-09-09)
+## Pitfalls
 
 - **marker 2.0 on Mac dies on long runs** — MPS bug
   (github.com/datalab-to/marker issue #960, still open): short runs fly, a full file hangs
   (CPU freezes, no errors in the log). Solution: chunks of ~24 pages only via
   `run_chunks.zsh` (it also does timeout-kill, zombie cleanup, chunk halving,
-  resume via `.done` markers). Note: marker 2.1.0 (2026-10-29) swapped the
+  resume via `.done` markers). Note: marker 2.1.0 swapped the
   Surya engine — retest the workaround once on a real book.
 - **The auxiliary ocr_error model pulls its checkpoint from Amazon S3** — the
   connection can hang in CLOSE_WAIT for hours. Models are already cached →
@@ -59,13 +59,11 @@ the decorative title pages with full-page renders.
   fundamentally impossible, reflow does not help. Ask the user whether an
   EPUB is needed at all; alternatives: a PDF reader with full-page inversion
   (KOReader, Librera) or local PDF pre-inversion (render pages → invert
-  brightness → reassemble the PDF). Case: History of the World Map by Map,
-  2026-09-28 — dropped after the sample; user verdict: "converting such a
-  book will turn out poorly".
-- **File changes — Write/Edit tools only**, never `cat >`/python heredocs in
+  brightness → reassemble the PDF).
+- **File changes — use the agent’s built-in editor**, never `cat >`/python heredocs in
   Bash: diffs must be visible in the CLI and go through approval. Exception —
   programmatic transformation of large generated files: announce it explicitly
-  and show a change summary. (2026-09-09)
+  and show a change summary.
 - Commit messages: English, conventional prefix (`feat:`, `fix:`, `docs:` …),
   text only — no auto-added trailers (`Co-Authored-By: …`, "Generated with …").
 - No clouds: local models and Calibre only.
@@ -74,5 +72,5 @@ the decorative title pages with full-page renders.
   text-quality check against the source; then a sample EPUB for the user's
   approval (see Pipeline) — full run only after an explicit "ок".
 - Self-checks: contiguous chunk coverage, image refs set == files set, spot
-  page checks via vision MCP (note: the content filter may block this book
+  page checks with an image viewer or vision tool (note: the content filter may block this book
   topic — then verify via captions in the text).
